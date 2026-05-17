@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Online Quiz Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 QuizMaster</h1>
+            <p class="subtitle">Test your knowledge with interactive quizzes</p>
+        </div>
+
+        <!-- Quiz Setup Screen -->
+        <div class="quiz-setup" id="quizSetup">
+            <div class="setup-form">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="">Any Category</option>
+                        <option value="9">General Knowledge</option>
+                        <option value="21">Sports</option>
+                        <option value="22">Geography</option>
+                        <option value="23">History</option>
+                        <option value="17">Science & Nature</option>
+                        <option value="18">Computers</option>
+                        <option value="19">Mathematics</option>
+                        <option value="27">Animals</option>
+                        <option value="25">Art</option>
+                        <option value="26">Celebrities</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty">
+                        <option value="">Any Difficulty</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Questions</label>
+                    <select id="amount">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeLimit">Time per Question (seconds)</label>
+                    <input type="number" id="timeLimit" value="30" min="10" max="300">
+                </div>
+            </div>
+
+            <button class="btn" id="startQuiz">Start Quiz</button>
+            
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                Loading questions...
+            </div>
+
+            <div class="error" id="errorMessage" style="display: none;"></div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-container" id="quizContainer">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <div class="info-item">
+                        Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+                    </div>
+                    <div class="info-item">
+                        Score: <span id="currentScore">0</span>
+                    </div>
+                    <div class="info-item timer" id="timer">30s</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="feedback" id="feedback"></div>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn" id="nextQuestion" style="display: none;">Next Question</button>
+                <button class="btn" id="finishQuiz" style="display: none;">Finish Quiz</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-container" id="resultsContainer">
+            <h2>🎉 Quiz Complete!</h2>
+            <div class="score-display" id="finalScore"></div>
+            
+            <div class="score-details">
+                <div class="score-item">
+                    <h3>Correct Answers</h3>
+                    <div class="value" id="correctAnswers">0</div>
+                </div>
+                <div class="score-item">
+                    <h3>Total Questions</h3>
+                    <div class="value" id="totalAnswered">0</div>
+                </div>
+                <div class="score-item">
+                    <h3>Accuracy</h3>
+                    <div class="value" id="accuracy">0%</div>
+                </div>
+                <div class="score-item">
+                    <h3>Average Time</h3>
+                    <div class="value" id="avgTime">0s</div>
+                </div>
+            </div>
+
+            <button class="btn" id="restartQuiz">Take Another Quiz</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<!-- </html>swer) {
+                        opt.classList.add('correct');
+                    }
+                }); -->
+
+                <!-- // Show feedback
+                const feedback = document.getElementById('feedback');
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `⏰ Time's up! The correct answer was: ${question.correct_answer}`;
+                feedback.style.display = 'block';
+
+                // Show next button or finish button
+                if (this.currentQuestionIndex < this.questions.length - 1) {
+                    document.getElementById('nextQuestion').style.display = 'inline-block';
+                } else {
+                    document.getElementById('finishQuiz').style.display = 'inline-block';
+                }
+            }
+
+            nextQuestion() {
+                this.currentQuestionIndex++;
+                this.displayQuestion();
+            }
+
+            showResults() {
+                clearInterval(this.timer);
+                
+                document.getElementById('quizContainer').style.display = 'none';
+                document.getElementById('resultsContainer').style.display = 'block';
+
+                // Calculate results
+                const totalQuestions = this.questions.length;
+                const percentage = Math.round((this.score / totalQuestions) * 100);
+                const avgTime = this.questionTimes.length > 0 ? 
+                    Math.round(this.questionTimes.reduce((a, b) => a + b, 0) / this.questionTimes.length) : 0;
+
+                // Update UI
+                document.getElementById('finalScore').textContent = `${percentage}%`;
+                document.getElementById('correctAnswers').textContent = this.score;
+                document.getElementById('totalAnswered').textContent = totalQuestions;
+                document.getElementById('accuracy').textContent = percentage + '%';
+                document.getElementById('avgTime').textContent = avgTime + 's';
+            }
+
+            restartQuiz() {
+                // Reset all screens
+                document.getElementById('resultsContainer').style.display = 'none';
+                document.getElementById('quizSetup').style.display = 'block';
+                
+                // Reset timer display
+                document.getElementById('timer').classList.remove('warning');
+                
+                // Clear any error messages
+                document.getElementById('errorMessage').style.display = 'none';
+            }
+        }
+
+        // Initialize the quiz app
+        const quizApp = new QuizApp(); -->
+    </script>
+</body>
+</html>
